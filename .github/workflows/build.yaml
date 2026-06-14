@@ -27,5 +27,6 @@ jobs:
           files: formats/**/output/*.pdf
           name: Resume ${{ github.ref_name }}
           tag_name: ${{ github.ref_name }}
+          prerelease: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
