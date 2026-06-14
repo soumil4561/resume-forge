@@ -1,0 +1,275 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Modified Deedy - One Page Two Column Resume
+% LaTeX Template
+% Version 1.0 (07/04/2020)
+% 
+% Author
+% Apurv Mishra(https://apurvmishra.xyz)
+% Repository
+% https://github.com/apurvmishra99/Modified-Deedy-Resume
+% Original author of Deedy Resume:
+% Debarghya Das (http://debarghyadas.com)
+% His repository:
+% https://github.com/deedydas/Deedy-Resume
+%
+%
+
+%
+% IMPORTANT: THIS TEMPLATE NEEDS TO BE COMPILED WITH XeLaTeX
+%
+% This template uses several fonts not included with Windows/Linux by
+% default. If you get compilation errors saying a font is missing, find the line
+% on which the font is used and either change it to a font included with your
+% operating system or comment the line out to use the default font.
+% 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 
+% TODO:
+% 1. Integrate biber/bibtex for article citation under publications.
+% 2. Figure out a smoother way for the document to flow onto the next page.
+% 3. Add styling information for a "Projects/Hacks" section.
+% 4. Add location/address information
+% 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Known Issues:
+% 1. Overflows onto second page if any column's contents are more than the
+% vertical limit
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\documentclass[]{deedy-resume-openfont}
+\usepackage{fancyhdr}
+\usepackage[utf8]{inputenc}
+\usepackage{eurosym}
+\usepackage{fontawesome5}
+ 
+\pagestyle{fancy}
+\fancyhf{}
+
+% \makeatletter
+% \newcommand{\github}[1]{%
+%    \href{#1}{\faGithubSquare}%
+% }
+% \makeatother
+ 
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%     LAST UPDATED DATE
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \lastupdated
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%     TITLE NAME
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\namesection{Soumil}{Singh}{ {\faInbox}
+    \urlstyle{same}
+    \href{mailto:soumil4561@gmail.com}{\bf soumil4561@gmail.com} | {\faPhone}
+    \bf +91 9424663283 | {\faGithub}
+    \urlstyle{same}\href{https://github.com/soumil4561} {\bf github.com/soumil4561} | {\faLinkedin}
+    \urlstyle{same}\href{https://linkedin.com/in/soumil4561} {\bf linkedin.com/in/soumil4561} 
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%     COLUMN ONE
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{minipage}[t]{0.66\textwidth} 
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     EXPERIENCE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Experience}
+
+\runsubsection{Searce}
+\descript{| Software Engineer}
+\location{Jan, 2025 - Present | Bangalore, India}
+\vspace{\topsep}
+\begin{tightemize}
+\item Worked on a large-scale GCP migration project for a B2B SaaS client, optimizing infrastructure for scalability and performance.
+\item Written event pipeline in dataflow and apache beam for event-routing across highly interconnected event-driven systems
+\item Worked on an internal pre-sale solutioning tool to cut solutioning efforts by optimizing document and POC generation workflows
+\item Implemented features for a FastAPI backend on a client-facing healthcare platform, enabling geolocation-based clinician discovery and dynamic scheduling.
+\item Developed a Member Portal for an interbank network, enabling secure employee onboarding, document management, RBAC etc. 
+
+\end{tightemize}
+\sectionsep
+
+\runsubsection{Multiplayr}
+\descript{| Software Developer Intern}
+\location{May, 2024 – July,2024  | Bangalore, India} 
+\vspace{\topsep} 
+\begin{tightemize}
+\item Reconstructed the Discover Search API, resulting in a 30\% reduction in API response times.
+\item Implemented endpoint caching using Redis to reduce server response times by upto 90\%
+\item Integration of Game APIs into backend logic for tournament management and bracket updates.
+\end{tightemize}
+\sectionsep
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     EDUCATION
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Education} 
+\vspace{1pt}
+\subsection{Indian Institute of Information Technology,\\Vadodara}
+\descript{B.Tech, Computer Science and Engineering}
+\location{ \textbf{2021 } - \textbf{2025} | Gandhinagar, India}
+\textbf{CGPA: 8.30} 
+\sectionsep
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     PROJECTS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Projects}
+\vspace{5pt}
+\runsubsection{Query by Humming}
+\descript{| Python, Jupyter}
+\location{Nov-Dec \textbf{2023 }}
+\begin{tightemize}
+\item Query by Humming is a design project where user can hum a song and the system would retrieve the most relevant results present in the database
+\item The system is designed using python and indexed in KDTrees. Made the matching algorithms for the system using DTW algorithm.
+\end{tightemize}
+\sectionsep
+\runsubsection{Puzzles}
+\descript{| NodeJS, ReactJS, ReduxJS, APIs, MongoDB}
+\location{May \textbf{2023 }}
+\begin{tightemize}
+\item Puzzles is a topic based discussion website where users can create different topics and posts. They can discuss about it in the comments section, like and save posts as they wish
+\item The backend is developed in NodeJS and frontend is developed in ReactJS and the database is depoloyed in MongoDB.
+\end{tightemize}
+\sectionsep
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%     COLUMN TWO
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.33\textwidth} 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     SKILLS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Skills}
+\subsection{Languages}
+Java \textbullet{} TypeScript \textbullet{} JavaScript \textbullet{}  Go \textbullet{} Python \textbullet{}  C/C++
+\vspace{4pt}
+\subsection{Frameworks}
+NodeJS \textbullet{} ExpressJS \textbullet{}  Spring Boot \textbullet{}ReactJS \textbullet{} RestAPI \textbullet{} Spring Boot \textbullet{} FastAPI 
+\vspace{4pt}
+\subsection{Databases}
+PostgreSQL \textbullet{} MySQL \textbullet{} MongoDB
+\vspace{4pt}
+\subsection{VCS \& Build Tools}
+Git \textbullet{} Linux \textbullet{} Postman
+\vspace{4pt}
+\subsection{Cloud Services}
+\textbullet{} GCP \textbullet{} AWS
+\vspace{4pt}
+\subsection{Spoken Languages}
+English \textbullet{} Hindi
+\sectionsep
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     CERTIFICATIONS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Certifications}
+Professional Cloud Developer: Google 2026 | \urlstyle{same}\href{https://www.credly.com/badges/af4da5b0-3235-40fd-8c4e-575617ff9051/public_url} {\bf Link} \\
+Cloud Digital Leader Certification: Google 2025 | \urlstyle{same}\href{https://www.credly.com/badges/3a84207e-28fa-44c9-a71c-a949b36a1ef1/public_url} {\bf Link} \\
+Fundamentals of Deep Learning: NVIDIA 2024 | \urlstyle{same}\href{https://learn.nvidia.com/certificates?id=yw664Ib5REiOmFnu3xobRw} {\bf Link} \\
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     AWARDS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% \section{Awards} 
+
+% \textbf{2019 } DigiEduHack \\
+% \textbf{2019 } HackKosice \\
+% \textbf{2019 } Cyber Defence Exercise\\
+% \textbf{2018 } Local Hack Day\\
+% \textbf{2018 } Oxford Hack \\
+% \textbf{2018 } Glasgow Hack \\
+% \textbf{2017 } DPS Noida
+
+% \section{Travel \& Conference Grants}
+
+% \textbf{\$250 } ELC, Edinburgh \\
+% \textbf{\$250 } PenApps, Philadelphia \\
+% \textbf{\textsterling 150 } Algothon, London \\
+% \textbf{\texteuro 150 } CEE Hacks, Prague\\
+% \textbf{\texteuro 150 } DENEFF EE Hack, Berlin\\
+% \textbf{\texteuro 120 } HackUPC, Barcelona\\
+% \textbf{\textsterling 75  } Hack Cambridge \\
+% \textbf{\texteuro 75    } Junction, Helsinki
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     COURSEWORK
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Coursework}
+Data Structures and Algorithms\\
+Information Retrieval\\
+Cryptography and Network Security\\
+Artificial Intelligence\\
+Computer Networks\\
+Operating Systems \\
+Database Management Systems\\
+OOPS Programming \\
+Software Engineering \\ 
+Linear Algebra \\
+Discrete Mathematics\\
+Probability and Statistics\\
+Numerical Techniques
+
+\sectionsep
+
+\section{Positions of Responsibility}
+\vspace{2pt}
+\textbf{Cerebro 2023- Technical Fest, IIITV \\}
+\textit{Co-Convener | Apr 6-9 2023}
+\vspace{\topsep} % Hacky fix for awkward extra vertical space
+\begin{tightemize}
+\item Conducted the Valorant tournament along with team overseeing 20 teams across India
+\end{tightemize}
+\sectionsep
+
+% \textbf{Arcadia: The Gaming Club of IIITV\\}
+% \textit{Core Member}
+
+
+% \section{Activities}
+% EU Programming Society \\
+% EU Trading and Investment Club \\
+% CompSoc \\
+
+\end{minipage}%
+\end{document}  
+\documentclass[]{article}

@@ -1,0 +1,34 @@
+# ----------------------------
+# LaTeX build artifacts
+# ----------------------------
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.xdv
+*.toc
+*.lof
+*.lot
+
+# ----------------------------
+# Output directories (all formats)
+# ----------------------------
+formats/**/output/
+
+# ----------------------------
+# OS / Editor junk
+# ----------------------------
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+
+# ----------------------------
+# Optional (uncomment if needed)
+# ----------------------------
+
+# PDFs (only if you NEVER want to commit them)
+# *.pdf

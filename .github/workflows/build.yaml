@@ -1,0 +1,31 @@
+name: builder
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    container:
+      image: ghcr.io/xu-cheng/texlive-full:latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build all resume formats
+        run: |
+          chmod +x scripts/build-all.sh
+          ./scripts/build-all.sh
+
+      - name: Upload PDFs to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: formats/**/output/*.pdf
+          name: Resume ${{ github.ref_name }}
+          tag_name: ${{ github.ref_name }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
