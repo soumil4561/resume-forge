@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
 
     container:
-      image: ghcr.io/xu-cheng/texlive-full:latest
+      image: ghcr.io/soumil4561/latex-compiler:latest
 
     steps:
       - name: Checkout repository
