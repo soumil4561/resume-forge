@@ -5,20 +5,29 @@ ROOT=$(pwd)
 
 for dir in formats/*; do
   if [ -d "$dir" ]; then
-    echo "🔨 Building format: $dir"
+    format_name=$(basename "$dir")
+
+    echo "🔨 Building format: $format_name"
 
     mkdir -p "$dir/output"
 
     (
       cd "$dir"
+
+      tex_file="resume.tex"
+      base_name=$(basename "$tex_file" .tex)
+
       TEXINPUTS=.: latexmk -xelatex \
         -interaction=nonstopmode \
         -file-line-error \
         -outdir=output \
-        resume.tex
+        "$tex_file"
+
+      # Rename output PDF
+      mv "output/${base_name}.pdf" "output/${format_name}-${base_name}.pdf"
     )
 
-    echo "✅ Done: $dir"
+    echo "✅ Done: $format_name"
     echo ""
   fi
 done
