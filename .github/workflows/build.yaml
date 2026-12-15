@@ -4,13 +4,32 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version (e.g. v1.0.1)"
+        required: true
+        type: string
 
 permissions:
   contents: write
   packages: read
 
 jobs:
+  tag:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create and push release tag
+        env:
+          VERSION: ${{ inputs.version }}
+        run: ./scripts/new-release.sh "$VERSION"
+
   build:
+    needs: tag
+    # Manual tag pushes use GITHUB_TOKEN, so continue in this run.
+    if: ${{ !cancelled() && (github.event_name == 'push' || needs.tag.result == 'success') }}
     runs-on: ubuntu-latest
 
     container:
@@ -29,8 +48,8 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: formats/**/output/*.pdf
-          name: Resume ${{ github.ref_name }}
-          tag_name: ${{ github.ref_name }}
+          name: Resume ${{ inputs.version || github.ref_name }}
+          tag_name: ${{ inputs.version || github.ref_name }}
           prerelease: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
