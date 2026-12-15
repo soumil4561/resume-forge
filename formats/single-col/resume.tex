@@ -92,6 +92,9 @@
     \resumeSubheading{Searce}{Hybrid, Bangalore}
     {Software Engineer(Full-time)}{July 2025 - Present}
     \resumeItemListStart
+        \resumeItemWithoutTitle{Architected the core entitlement lifecycle service for an enterprise client's Google Cloud Marketplace listings, handling automated SaaS provisioning, usage tracking, tier transitions, and renewals.}
+        \resumeItemWithoutTitle{Architected a Go-based, DAG workflow/reconciliation engine to track dependent resource states across multi-step processes, implementing automated rollback and recovery logic that prevented state corruption during partial failures.}
+        \resumeItemWithoutTitle{Owned Vue 3 frontend work for core app workflows, building reusable UI components and using Figma MCP to cut down design-to-engineering handoff times.}
         \resumeItemWithoutTitle{Worked on a large-scale GCP migration project for a B2B SaaS client,
 optimizing infrastructure for scalability and performance.}
         \resumeItemWithoutTitle{Written event pipeline in dataflow and apache beam for event-routing across
@@ -101,12 +104,20 @@ optimizing document and POC generation workflows}
       \resumeItemListEnd
 
       \resumeSubheading{Searce}{On-Site, Bangalore}
-    {Software Engineer(Full-time)}{Jan 2025 - Jul, 2025}
+    {Associate Software Engineer(Intern)}{Jan 2025 - Jun, 2025}
     \resumeItemListStart
         \resumeItemWithoutTitle{Implemented features for a FastAPI backend on a client-facing healthcare
 platform, enabling geolocation-based clinician discovery and dynamic scheduling.}
         \resumeItemWithoutTitle{Developed a Member Portal for an interbank network, enabling secure
 employee onboarding, document management, RBAC etc.}
+      \resumeItemListEnd
+
+       \resumeSubheading{Multiplayr}{Remote, Bangalore}
+    {Software Engineering Intern}{May 2024 - Jul, 2024}
+    \resumeItemListStart
+        \resumeItemWithoutTitle{Reconstructed the Discover Search API, resulting in a 30\% reduction in API response times.}
+        \resumeItemWithoutTitle{Implemented endpoint caching using Redis to reduce server response times by upto 90\%}
+        \resumeItemWithoutTitle{Integration of Game APIs into backend logic for tournament management and bracket updates.}
       \resumeItemListEnd
 \resumeSubHeadingListEnd
 \vspace{-5pt}
@@ -116,19 +127,20 @@ employee onboarding, document management, RBAC etc.}
   \resumeSubHeadingListStart
     \resumeSubheading
       {Indian Institue of Information Technology, Vadodara}{Gandhinagar, India}
-      {Bachelor of Technology - Computer Science and Technology;  GPA: 8.31}{July 2016 - June 2020}
-      {\scriptsize \textit{ \footnotesize{\newline{}\textbf{Courses:} Data Structures, Information Retrieval, Cryptography and Network Security, Computer Networks, Operating Systems, Database Management Systems}}}
+      {Bachelor of Technology - Computer Science and Technology;  GPA: 8.31}{2021 - 2025}
+      {\scriptsize \textit{ \footnotesize{\newline{}\textbf{Courses:} Data Structures, Information Retrieval, Cryptography and Network Security, Computer Networks, Operating Systems, Database Management Systems, Artificial Intelligence}}}
     \resumeSubHeadingListEnd
 \vspace{-5pt}
 
 %-----------SKILLS-----------------
 \section{Skills Summary}
 	\resumeSubHeadingListStart
-	\resumeSubItem{Languages}{~~~~~~~~~~~Java, Go, TypeScript, JavaScript,  C/C++}
+	\resumeSubItem{Languages}{~~~~~~~~~~~Java, Go, TypeScript, JavaScript,  C/C++, Python, Rust}
 	\resumeSubItem{Frameworks}{~~~~~~~~~NodeJS, ExpressJS, Spring Boot, Echo, ReactJS, NextJS, VueJS, RestAPI, FastAPI }
 	\resumeSubItem{Database}{~~~~~~~~~~~~~PostgreSQL, MySQL, SQLite, MongoDB, Redis}
-  \resumeSubItem{Build Tools}{~~~~~~~~~~Git, Docker, }
-	\resumeSubItem{Platforms}{~~~~~~~~~~~~~Linux, Web, Windows, AWS, GCP}
+  \resumeSubItem{Build Tools}{~~~~~~~~~~Git, Docker, Kubernetes, Postman}
+	\resumeSubItem{Platforms}{~~~~~~~~~~~~~Linux, AWS, GCP, Web, Windows}
+  \resumeSubItem{Cloud Tools}{~~~~~~~~~Cloud Run, Cloud Dataflow, Google Pub/Sub, Artifact Registry, EventArc, SNS/SQS, Lambda, Google Kubernetes Engine, Cloudflare Workers}
   \resumeSubItem{Spoken Languages}{English, Hindi}
 \resumeSubHeadingListEnd
 \vspace{-5pt}
@@ -136,48 +148,21 @@ employee onboarding, document management, RBAC etc.}
 %-----------PROJECTS-----------------
 \section{Projects}
 \resumeSubHeadingListStart
-\resumeSubItem{Vison - multimedia search engine (NLP, Search Engine, Web Crawlers, Multimedia Processing)}{(Work in progress) Research oriented, open source, search engine for bringing reverse multimedia search to small \& mid scale enterprises. Tech: Python, NodeJS, Intel OpenVino Toolkit, Selenium, TensorFlow (October '18)}
+\resumeSubItem{Hephaestus - Image Processor in Go (Image Processing, Job Scheduling)}{A distributed image processing platform offering real-time transformations and asynchronous batch execution via Pub/Sub workers. Designed custom transformation pipelines with cached asset delivery via S3 presigned URLs, secured by JWT auth and rate limiting. Tech: Go, Echo, GCP Pub/Sub, PostgreSQL, MinIO/S3, Docker}
 \vspace{2pt}
-\resumeSubItem{Reinforcement Learning based Traffic Control System (Reinforcement Learning, Computer Vision)}{AI model to resolve city traffic around 50\%
-faster. Tech: Python, Alibaba Cloud, Raspberry Pi, Arduino, SUMO \& OpenCV. (August '18)}
+\resumeSubItem{Aegis - Serverless Email Proxy}{A secure, serverless email proxy designed to protect contact forms from spam. Built on Cloudflare Workers, it seamlessly integrates Turnstile for robust bot validation and routes legitimate messages to providers like Brevo for reliable delivery. Tech: Cloudflare Turnstile, HonoJS, Cloudflare Workers, TypeScript}
 \vspace{2pt}
-\resumeSubItem{Panorama from Satellite Imagery using Distributed Computing (Distributed Computing, Image Processing)}{Images clicked using drones, provided by ISRO were stitched together using distributed public compute nodes, effectively bringing down processing time exponentially. Tech: PHP, C++, Java, Python (March '18)}
-\vspace{2pt}
-\resumeSubItem{Drag-n-drop machine learning learning environment (Web Development, Machine Learning)}{Scratch like tool for implementing machine learning pipelines along with built in tutorial for each concept. Tech: Python, JavaScript (September '18)}
-\vspace{2pt}
-\resumeSubItem{Search Engine and Social Network(Web Development, Web Crawler, Search)}{Created from scratch a social network and a search engine based on the idea of integrating Facebook and Google. The launched website was among top 1000 websites in India during 2012-2013. Tech: PHP, MySQL, HTML, CSS, WebSockets, JavaScript, RSS, XML ( May '12)}
+\resumeSubItem{Hummingbird - Query by Humming (Sound Processing, DTW Matching)}{Design project where user can hum a song and the system would retrieve the most relevant results present in the database. The system is designed using python and indexed in KDTrees. Made the matching algorithms for the system using DTW algorithm. Tech: Python, Jupyter}
 \resumeSubHeadingListEnd
 \vspace{-5pt}
-\section{Publications}
+
+\section{Certifications}
 \resumeSubHeadingListStart
-\resumeSubItem{Book: Deep Learning on Web (Web Development, Deep Learning)}{Work in Progress book to be published by Packt Publishing in late 2019. Tech: Django, Python, AWS, GCP, Azure (November '18)}
-\vspace{2pt}
-\resumeSubItem{Book: Deep Learning on Mobile Devices (Flutter App Development, Deep Learning)}{Work in Progress book to be published by Packt Publishing in late 2019. Tech: Flutter, Android, Firebase, TensorFlow, Python, Dart (December '18)}
-\resumeSubHeadingListEnd
-\vspace{-5pt}
-%-----------Awards-----------------
-\section{Honors and Awards}
-\begin{description}[font=$\bullet$]
-\item {Awarded title of Intel Software Innovator - May, 2019}
-\vspace{-5pt}
-\item {Second Runner's Up at TCS EngiNx Engineering Project Innovation Content - September, 2018 }
-\vspace{-5pt}
-\item {Runner's Up at Facebook Developers Circle Hackathon - August, 2017}
-
-\end{description}
-
-\vspace{-5pt}
-\section{Volunteer Experience}
-  \resumeSubHeadingListStart
-	\resumeSubheading
-    {Community Lead at Developer Student Clubs NSEC}{Kolkata, India}
-    {Conducted online and offline technical \& soft-skills training impacting over 3000 students.}{Jan 2019 - Present}
-\vspace{5pt}
-    % \vspace{10pt}\textbf{\large{Community Experience}}
-    \resumeSubheading
-    {Event Organizer at Google Developers Group Kolkata}{Kolkata, India}
-    {Organized events, conducted workshops and delivered workshops reaching over 7000 developers.}{Jan 2018 - Present}
+\resumeSubItem{\href{https://www.credly.com/badges/af4da5b0-3235-40fd-8c4e-575617ff9051/public_url}{Professional Cloud Developer}}{Google 2026}
+\resumeSubItem{\href{https://www.credly.com/badges/3a84207e-28fa-44c9-a71c-a949b36a1ef1/public_url}{Cloud Digital Leader Certification}}{Google 2025}
+\resumeSubItem{\href{https://learn.nvidia.com/certificates?id=yw664Ib5REiOmFnu3xobRw}{Fundamentals of Deep Learning}}{NVIDIA 2024}
 
 \resumeSubHeadingListEnd
+
 
 \end{document}
