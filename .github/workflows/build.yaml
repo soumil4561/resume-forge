@@ -11,48 +11,40 @@ on:
         required: true
         type: string
 
-permissions:
-  contents: write
-  packages: read
+permissions: {}
 
 jobs:
-  tag:
-    if: github.event_name == 'workflow_dispatch'
+  version:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      version: ${{ steps.resolve.outputs.version }}
     steps:
-      - name: Create release tag
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Resolve release version
+        id: resolve
         uses: actions/github-script@v8
         env:
           VERSION: ${{ inputs.version }}
         with:
-          script: |
-            const version = process.env.VERSION;
-            const pattern = /^v\d+\.\d+\.\d+(-[a-zA-Z0-9.-]+)?(\+[a-zA-Z0-9.-]+)?$/;
-            if (!pattern.test(version) || version.includes('..') || version.endsWith('.') || version.endsWith('.lock')) {
-              throw new Error('Enter a version like v1.0.1 or v1.0.1-alpha.');
-            }
-
-            const ref = `tags/${version}`;
-            try {
-              await github.rest.git.createRef({
-                ...context.repo,
-                ref: `refs/${ref}`,
-                sha: context.sha
-              });
-            } catch (error) {
-              if (![409, 422].includes(error.status)) throw error;
-              // A retry can reuse a tag only at the original commit.
-              const { data } = await github.rest.git.getRef({ ...context.repo, ref });
-              if (data.object.sha !== context.sha) {
-                throw new Error(`${version} already points to another commit.`);
-              }
-            }
+          script: await require('./.github/scripts/resolve-version.cjs')({ github, context, core });
 
   build:
-    needs: tag
-    # Manual tag pushes use GITHUB_TOKEN, so continue in this run.
-    if: ${{ !cancelled() && (github.event_name == 'push' || needs.tag.result == 'success') }}
+    needs: version
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    outputs:
+      version: ${{ needs.version.outputs.version }}
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+      primary_format: ${{ steps.compile.outputs.primary_format }}
+      primary_pdf: ${{ steps.compile.outputs.primary_pdf }}
 
     container:
       image: ghcr.io/soumil4561/latex-compiler:latest
@@ -60,18 +52,162 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Build all resume formats
-        run: |
-          chmod +x scripts/build-all.sh
-          ./scripts/build-all.sh
+        id: compile
+        run: bash .github/scripts/build-resume-artifacts.sh
+
+      - name: Upload generated PDFs
+        id: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: resume-pdfs-${{ github.run_attempt }}
+          path: resume-pdfs/*.pdf
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    concurrency:
+      group: resume-release
+      queue: max
+    outputs:
+      url: ${{ steps.publish.outputs.url }}
+    steps:
+      - name: Checkout publishing scripts
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Download generated PDFs
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact }}
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: resume-pdfs
+
+      - name: Check latest version tag
+        id: latest
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+        run: bash .github/scripts/check-latest.sh
 
       - name: Upload PDFs to GitHub Release
+        id: publish
         uses: softprops/action-gh-release@v2
         with:
-          files: formats/**/output/*.pdf
-          name: Resume ${{ inputs.version || github.ref_name }}
-          tag_name: ${{ inputs.version || github.ref_name }}
+          files: resume-pdfs/*.pdf
+          fail_on_unmatched_files: true
+          name: Resume ${{ needs.build.outputs.version }}
+          tag_name: ${{ needs.build.outputs.version }}
           prerelease: false
+          make_latest: ${{ steps.latest.outputs.current }}
+
+      - name: Verify the released résumé
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+          PRIMARY_PDF: ${{ needs.build.outputs.primary_pdf }}
+        run: |
+          gh release download "$VERSION" --repo "$GITHUB_REPOSITORY" --pattern "$PRIMARY_PDF" --output released.pdf
+          cmp "resume-pdfs/$PRIMARY_PDF" released.pdf
+          sha256sum released.pdf
+
+  pages:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    concurrency:
+      group: resume-pages
+      queue: max
+    outputs:
+      superseded: ${{ steps.latest.outputs.current == 'false' }}
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Download generated PDFs
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact }}
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: resume-pdfs
+
+      - name: Prepare the résumé and redirect
+        env:
+          PRIMARY_PDF: ${{ needs.build.outputs.primary_pdf }}
+        run: bash .github/scripts/prepare-pages.sh
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          name: resume-pages-${{ github.run_attempt }}
+          path: site
+
+      - name: Check latest version tag
+        id: latest
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+        run: bash .github/scripts/check-latest.sh
+
+      - name: Deploy GitHub Pages
+        id: deploy
+        if: steps.latest.outputs.current == 'true'
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: resume-pages-${{ github.run_attempt }}
+
+      - name: Verify the published résumé
+        if: steps.latest.outputs.current == 'true'
+        env:
+          PAGES_URL: ${{ steps.deploy.outputs.page_url }}
+          PRIMARY_PDF: ${{ needs.build.outputs.primary_pdf }}
+        run: bash .github/scripts/verify-pages.sh
+
+  summary:
+    needs: [version, build, release, pages]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Report publishing results
+        uses: actions/github-script@v8
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+          VERSION_RESULT: ${{ needs.version.result }}
+          BUILD_RESULT: ${{ needs.build.result }}
+          RELEASE_RESULT: ${{ needs.release.result }}
+          RELEASE_URL: ${{ needs.release.outputs.url }}
+          PAGES_RESULT: ${{ needs.pages.result }}
+          PAGES_SUPERSEDED: ${{ needs.pages.outputs.superseded }}
+          PAGES_URL: ${{ needs.pages.outputs.url }}
+          PRIMARY_FORMAT: ${{ needs.build.outputs.primary_format }}
+          PRIMARY_PDF: ${{ needs.build.outputs.primary_pdf }}
+        with:
+          script: await require('./.github/scripts/report-publishing-results.cjs')({ core });

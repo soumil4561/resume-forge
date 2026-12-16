@@ -48,3 +48,7 @@ for format_name in "${formats[@]}"; do
     rm -f "output/$previous_name.pdf"
   )
 done
+
+if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
+  printf 'primary_format=%s\nprimary_pdf=%s.pdf\n' "$PRIMARY_FORMAT" "$base_name" >> "$GITHUB_OUTPUT"
+fi
