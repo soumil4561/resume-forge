@@ -25,6 +25,14 @@ if [[ "$primary_found" == false ]]; then
 fi
 
 base_name="${FIRST_NAME}_${LAST_NAME}_Resume"
+
+if [[ "${1:-}" == "--print-primary" ]]; then
+  printf '{\n  "primaryFormat": "%s",\n  "sourcePath": "%s"\n}\n' \
+    "$PRIMARY_FORMAT" \
+    "formats/$PRIMARY_FORMAT/resume.tex"
+  exit 0
+fi
+
 for format_name in "${formats[@]}"; do
   pdf_name="$base_name"
   previous_name="$base_name-$format_name"
